@@ -22,13 +22,15 @@ export default function Home() {
             </div>
           </Link>
           
-          <div className="bg-white rounded-lg shadow-sm border p-6 opacity-50">
-            <div className="flex items-center justify-center w-12 h-12 bg-green-100 rounded-lg mb-4">
-              <Users className="h-6 w-6 text-green-600" />
+          <Link href="/people">
+            <div className="bg-white rounded-lg shadow-sm border p-6 hover:shadow-md transition-shadow cursor-pointer">
+              <div className="flex items-center justify-center w-12 h-12 bg-green-100 rounded-lg mb-4">
+                <Users className="h-6 w-6 text-green-600" />
+              </div>
+              <h2 className="text-xl font-semibold text-gray-900 mb-2">Gestión de Residentes</h2>
+              <p className="text-gray-600">Gestiona la información de residentes, propietarios y visitantes del conjunto.</p>
             </div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">Gestión de Residentes</h2>
-            <p className="text-gray-600">Gestiona la información de residentes, propietarios y visitantes del conjunto.</p>
-          </div>
+          </Link>
           
           <div className="bg-white rounded-lg shadow-sm border p-6 opacity-50">
             <div className="flex items-center justify-center w-12 h-12 bg-purple-100 rounded-lg mb-4">
