@@ -8,4 +8,96 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// Model: Units
+// Represents physical properties within the residential complex
+model Unit {
+  id                    Int      @id @default(autoincrement())
+  tower_block           String
+  apartment_number      String
+  area                  Decimal?
+  status                UnitStatus @default(OCCUPIED)
+  acquisition_date      DateTime?
+  parking_space_1       String?
+  parking_space_2       String?
+  storage_number        String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  // Relations
+  unitResidents         UnitResident[]
+
+  @@map("units")
+}
+
+// Model: People
+// Stores all information about people, whether residents or owners
+model Person {
+  id                    Int      @id @default(autoincrement())
+  first_name            String
+  last_name             String
+  document_type         DocumentType
+  document_number       String   @unique
+  birth_date            DateTime?
+  mobile_phone          String?
+  landline_phone        String?
+  email                 String?
+  is_owner              Boolean  @default(false)
+  is_resident           Boolean  @default(false)
+  is_tenant             Boolean  @default(false)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  // Relations
+  unitResidents         UnitResident[]
+
+  @@map("people")
+}
+
+// Model: Unit Residents (Junction Table)
+// Manages the "many-to-many" relationship between people and units
+model UnitResident {
+  id                    Int      @id @default(autoincrement())
+  unit_id               Int
+  person_id             Int
+  relationship          UnitRelationship
+  residency_start_date  DateTime @default(now())
+  residency_end_date    DateTime?
+  is_active             Boolean  @default(true)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  // Relations
+  unit                  Unit     @relation(fields: [unit_id], references: [id], onDelete: Cascade)
+  person                Person   @relation(fields: [person_id], references: [id], onDelete: Cascade)
+
+  @@unique([unit_id, person_id, is_active])
+  @@map("unit_residents")
+}
+
+// Enums for status and types
+enum UnitStatus {
+  OCCUPIED
+  VACANT
+  FOR_RENT
+  FOR_SALE
+  UNDER_MAINTENANCE
+}
+
+enum DocumentType {
+  ID_CARD
+  FOREIGNER_ID
+  PASSPORT
+  TAX_ID
+  FOREIGNER_DOCUMENT
+}
+
+enum UnitRelationship {
+  OWNER
+  TENANT
+  FAMILY_MEMBER
+  DEPENDENT
+  VISITOR
 }
