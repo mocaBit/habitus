@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { ChevronLeft, ChevronRight, Search, Plus, Edit, Trash2, User, Building2 } from 'lucide-react'
+import { Navbar } from '@/components/layout/navbar'
 
 interface UnitResident {
   id: number
@@ -195,7 +196,9 @@ export default function PeoplePage() {
   }
 
   return (
-    <div className="container mx-auto py-8 px-4">
+    <div className="min-h-screen bg-gray-50">
+      <Navbar />
+      <div className="container mx-auto py-8 px-4">
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-3xl font-bold text-gray-900">Gestión de Residentes</h1>
         <Button className="flex items-center gap-2">
@@ -549,6 +552,7 @@ export default function PeoplePage() {
           </div>
         </div>
       </div>
+    </div>
     </div>
   )
 }

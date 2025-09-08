@@ -1,7 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createPerson, getPeople, getOwners, getActiveResidents, searchPersonByName } from '@/lib/db'
+import { requireAuth } from '@/lib/auth-helpers'
 
 export async function GET(request: NextRequest) {
+  const authResult = await requireAuth(request)
+  if (authResult instanceof NextResponse) {
+    return authResult
+  }
+
   try {
     const { searchParams } = new URL(request.url)
     const type = searchParams.get('type')
@@ -30,6 +36,11 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const authResult = await requireAuth(request)
+  if (authResult instanceof NextResponse) {
+    return authResult
+  }
+
   try {
     const body = await request.json()
     const { 
